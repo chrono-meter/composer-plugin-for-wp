@@ -1,0 +1,30 @@
+{
+    "name": "chrono-meter/wp-scoper-test-project",
+    "type": "project",
+    "license": "MIT",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../.."
+        }
+    ],
+    "require": {
+        "monolog/monolog": "^3.0"
+    },
+    "require-dev": {
+        "chrono-meter/composer-plugin-for-wp": "*"
+    },
+    "config": {
+        "vendor-dir": "third-party.tmp",
+        "allow-plugins": {
+            "chrono-meter/composer-plugin-for-wp": true
+        }
+    },
+    "extra": {
+        "scoper": {
+            "prefix": "TestProject",
+            "work-dir": ".php-scoper",
+            "out-dir": "third-party"
+        }
+    }
+}

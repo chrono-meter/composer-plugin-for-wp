@@ -1,2 +1,4 @@
-composer.lock
 /vendor
+/tests/test-project/third-party.tmp/
+/tests/test-project/third-party/
+/tests/test-project/.php-scoper/

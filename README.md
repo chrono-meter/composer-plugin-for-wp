@@ -66,7 +66,7 @@ A Composer plugin that automates PHP namespace prefixing for WordPress plugins u
             "expose-namespaces": [],
             "expose-constants": [],
             "expose-classes": [],
-            "expose-functions": [],
+            "expose-functions": []
         }
     }
 }
@@ -78,17 +78,21 @@ Run:
 COMPOSER=third-party.json composer update
 ```
 
-Then load:
+## Loading
+
+### Method 1. Use composer's autoloader.
+
+```php
+require_once __DIR__ . '/third-party/vendor/autoload.php';
+```
+
+### Method 2. Use own autoloader.
 
 ```php
 ( function () {
 	/**
 	 * Autoload third-party classes.
 	 */
-	// Method 1. Use composer's autoloader.
-	// require_once __DIR__ . '/third-party/vendor/autoload.php';
-
-	// Method 2. Use own autoloader.
 	spl_autoload_register(
 		function ( string $klass ) {
 			static $class_map = ( @include __DIR__ . '/third-party/vendor/composer/autoload_classmap.php' ) ?: array();  // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, Universal.Operators.DisallowShortTernary.Found
@@ -108,4 +112,14 @@ Then load:
 		require_once $file;
 	}
 } )();
+```
+
+## Smoke test
+
+Install the test project's dependencies to run the plugin and prefix Monolog and
+its PSR-3 dependency:
+
+```sh
+composer install --working-dir=tests/test-project
+php tests/test-project/test.php
 ```
